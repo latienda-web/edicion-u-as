@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nail Studio Cámara Real | Eric Studio Web</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <header>
+    <div class="marca-demo">NAIL STUDIO <span>CÁMARA AR</span></div>
+    <div class="badge-portfolio">Demo by Eric Studio Web</div>
+  </header>
+
+  <main class="studio-contenedor">
+    <!-- Columna Izquierda: Foto de la Mano + Lienzo Táctil -->
+    <section class="visor-mano">
+      <h2 class="visor-titulo">Probá en tu propia mano</h2>
+      <p class="visor-ayuda" id="texto-modo">1. Sacá una foto a tu mano y <strong>arrastrá cada uña</strong> a su lugar</p>
+
+      <!-- Botón que abre directamente la cámara del celular -->
+      <div style="margin-bottom: 14px;">
+        <label for="input-camara" class="btn-opcion activo" style="display:inline-block; cursor:pointer; padding: 11px 18px;">
+          📸 Sacar foto a mi mano / Subir imagen
+        </label>
+        <input type="file" id="input-camara" accept="image/*" capture="environment" style="display:none;" onchange="cargarFotoMano(event)">
+      </div>
+
+      <!-- Canvas interactivo donde se dibuja la foto + las 5 uñas arrastrables -->
+      <canvas id="canvas-unas" width="360" height="450" style="width:100%; max-width:360px; border-radius:16px; border:1px solid #cbd5e1; touch-action:none; background:#eef2ff; cursor:grab;"></canvas>
+    </section>
+
+    <!-- Columna Derecha: Herramientas de Edición -->
+    <section class="panel-controles">
+      <div class="bloque-control">
+        <h3>1. Uña seleccionada (tocá una en la foto)</h3>
+        <div class="grupo-opciones">
+          <button type="button" class="btn-opcion activo" id="btn-todas" onclick="setModo('todas')">Editar todas juntas</button>
+          <button type="button" class="btn-opcion" id="btn-una" onclick="setModo('una')">Solo la uña tocada</button>
+        </div>
+      </div>
+
+      <div class="bloque-control">
+        <h3>2. Tamaño y Giro de la uña</h3>
+        <div class="grupo-opciones" style="align-items:center;">
+          <button type="button" class="btn-opcion" onclick="ajustarEscala(-0.1)">➖ Achicar</button>
+          <button type="button" class="btn-opcion" onclick="ajustarEscala(0.1)">➕ Agrandar</button>
+          <button type="button" class="btn-opcion" onclick="ajustarGiro(-10)">↺ Girar</button>
+          <button type="button" class="btn-opcion" onclick="ajustarGiro(10)">↻ Girar</button>
+        </div>
+      </div>
+
+      <div class="bloque-control">
+        <h3>3. Forma de uña</h3>
+        <div class="grupo-opciones">
+          <button type="button" class="btn-opcion activo" onclick="setForma('almendra', this)">Almendra</button>
+          <button type="button" class="btn-opcion" onclick="setForma('coffin', this)">Coffin</button>
+          <button type="button" class="btn-opcion" onclick="setForma('cuadrada', this)">Cuadrada</button>
+        </div>
+      </div>
+
+      <div class="bloque-control">
+        <h3>4. Color de esmalte</h3>
+        <div class="paleta-circulos">
+          <button type="button" class="circulo-color" style="background:#f5c6c6" onclick="setColor('#f5c6c6', 'Nude Rosado', this)"></button>
+          <button type="button" class="circulo-color" style="background:#f8fafc" onclick="setColor('#f8fafc', 'Vía Láctea', this)"></button>
+          <button type="button" class="circulo-color activo" style="background:#d8b4fe" onclick="setColor('#d8b4fe', 'Lila Pastel', this)"></button>
+          <button type="button" class="circulo-color" style="background:#5b21b6" onclick="setColor('#5b21b6', 'Púrpura Intenso', this)"></button>
+          <button type="button" class="circulo-color" style="background:#b91c1c" onclick="setColor('#b91c1c', 'Rojo Pasión', this)"></button>
+          <button type="button" class="circulo-color" style="background:#18181b" onclick="setColor('#18181b', 'Negro Gloss', this)"></button>
+          <button type="button" class="circulo-color" style="background:#db2777" onclick="setColor('#db2777', 'Fucsia', this)"></button>
+        </div>
+      </div>
+
+      <div class="bloque-control">
+        <h3>5. Acabado y Stickers</h3>
+        <div class="grupo-opciones">
+          <button type="button" class="btn-opcion activo" onclick="setAcabado('gloss', this)">Gloss</button>
+          <button type="button" class="btn-opcion" onclick="setAcabado('french', this)">French</button>
+          <button type="button" class="btn-sticker" onclick="setSticker('')">🚫</button>
+          <button type="button" class="btn-sticker" onclick="setSticker('🤍')">🤍</button>
+          <button type="button" class="btn-sticker" onclick="setSticker('✨')">✨</button>
+          <button type="button" class="btn-sticker" onclick="setSticker('💎')">💎</button>
+          <button type="button" class="btn-sticker" onclick="setSticker('🦋')">🦋</button>
+        </div>
+      </div>
+
+      <div class="acciones-finales">
+        <button type="button" class="btn-accion btn-descargar" onclick="descargarFotoFinal()">Descargar Foto (.PNG)</button>
+        <a href="#" id="btn-wa" target="_blank" class="btn-accion btn-whatsapp" onclick="armarWhatsApp()">Consultar WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Desarrollo interactivo por <a href="https://whatsapp.com" target="_blank">Eric Studio Web</a> · Córdoba, Argentina
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
